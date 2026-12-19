@@ -20,7 +20,6 @@ class FakeRuntime implements SigmetRuntime {
     current = START;
     visible = true;
     online = true;
-    private interval: (() => void) | null = null;
     private nextHandle = 1;
     private readonly timeouts = new Map<number, { at: number; callback: () => void }>();
     private readonly visibilityListeners = new Set<() => void>();
@@ -31,13 +30,11 @@ class FakeRuntime implements SigmetRuntime {
     isOnline = () => this.online;
 
     setInterval(callback: () => void) {
-        this.interval = callback;
+        void callback;
         return this.nextHandle++;
     }
 
-    clearInterval() {
-        this.interval = null;
-    }
+    clearInterval() {}
 
     setTimeout(callback: () => void, milliseconds: number) {
         const handle = this.nextHandle++;
