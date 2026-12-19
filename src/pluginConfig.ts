@@ -12,6 +12,7 @@ const config: ExternalPluginConfig = {
     desktopWidth: 400,
     mobileUI: 'small',
     routerPath: '/sigmets',
+    listenToSingleclick: true,
     private: true,
 };
 

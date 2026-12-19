@@ -11,7 +11,8 @@ A Windy plugin that shows active SIGMET areas on the Windy map. It reads the pub
 - Shows currently valid International and CONUS SIGMET polygons from NOAA/NWS.
 - Groups reports by hazard: thunderstorm, turbulence, icing, volcanic ash, mountain wave, tropical cyclone, and other. The original hazard code is always visible in details.
 - Lets users hide hazard categories. The map and the report list use the same filtered set.
-- Opens details when a polygon or a report row is selected. Details include the flight information region, issuer and series when supplied, UTC validity period, source altitude and movement values, and the complete original message.
+- Click a shaded area on the map to open the matching report and scroll its details into view. Clicking outside the areas clears the selection. When reports overlap, repeated clicks at the same point cycle through every matching report.
+- Opens the same details from a report row. Details include the flight information region, issuer and series when supplied, UTC validity period, source altitude and movement values, and the complete original message.
 - Provides a **Zoom to area** action and a button to copy the original report. The message is also shown in a selectable, read-only text area.
 - Rechecks expiry while it is open and refreshes data in the background without moving the map.
 
@@ -86,7 +87,8 @@ The configuration is currently private. Publication is a separate maintainer act
 | `src/lib/sigmet/normalize.ts` | Layer-specific fields and the unified report model |
 | `src/lib/sigmet/time.ts`, `geometry.ts`, `hazards.ts` | Explicit UTC parsing, geometry checks, and hazard aliases |
 | `src/lib/sigmet/state.ts` | Active-report filtering, selection, refresh, expiry, stale snapshot, and backoff behavior |
-| `src/lib/sigmet/map-layer.ts` | The Leaflet GL GeoJSON layer, click selection, focus, and cleanup |
+| `src/lib/sigmet/map-layer.ts` | The Leaflet GL GeoJSON layer, focus, and cleanup |
+| `src/lib/sigmet/hit-test.ts` | Point-in-polygon matching, overlap cycling, and antimeridian handling for map clicks |
 | `src/lib/sigmet/map-style.ts` | Hazard colors, selection emphasis, feature conversion, and bounds |
 | `src/lib/sigmet/format.ts` | UTC, remaining-time, and category-count formatting |
 | `tests/` | Offline tests and checked-in source-response examples |
@@ -95,7 +97,7 @@ Report identity is derived from the source layer and the complete source message
 
 ## Tests and scope
 
-The offline suite covers timestamp parsing, both source field sets, hazard aliases, geometry rejection, duplicate removal, paging, partial-response rejection, rate-limit hints, stable identity, validity boundaries, selection and filtering, refresh failures, the ten-minute stale limit, retry delays, timeout cancellation, late responses, and map presentation and bounds.
+The offline suite covers timestamp parsing, both source field sets, hazard aliases, geometry rejection, duplicate removal, paging, partial-response rejection, rate-limit hints, stable identity, validity boundaries, selection and filtering, refresh failures, the ten-minute stale limit, retry delays, timeout cancellation, late responses, map presentation and bounds, point-in-polygon matching, polygon holes, antimeridian handling, and cycling through overlapping reports.
 
 It does not contact NOAA or Windy. Browser integration, visual acceptance, and publishing are intentionally left to the maintainer.
 

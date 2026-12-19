@@ -76,6 +76,13 @@
     {/if}
 
     {#if $controller.activeReports.length > 0}
+        <p class="interaction-hint">
+            Click a shaded region on the map to open its report. Where regions overlap, click again
+            to cycle through them.
+        </p>
+    {/if}
+
+    {#if $controller.activeReports.length > 0}
         <section class="filter-section" aria-labelledby="hazard-filter-heading">
             <div class="section-heading">
                 <h2 id="hazard-filter-heading">Hazard layers</h2>
@@ -106,7 +113,11 @@
     {/if}
 
     {#if selectedReport}
-        <article class="detail-card" aria-labelledby="selected-sigmet-heading">
+        <article
+            class="detail-card"
+            aria-labelledby="selected-sigmet-heading"
+            bind:this={detailElement}
+        >
             <div class="detail-topline">
                 <span
                     class="hazard-pill"
@@ -298,7 +309,8 @@
 </section>
 
 <script lang="ts">
-    import { onDestroy, onMount } from 'svelte';
+    import { singleclick } from '@windy/singleclick';
+    import { onDestroy, onMount, tick } from 'svelte';
 
     import { countByHazard, formatRemaining, formatUtc, formatUtcTime } from './lib/sigmet/format';
     import { HAZARD_DEFINITIONS } from './lib/sigmet/hazards';
@@ -312,6 +324,7 @@
     const controller = new SigmetController();
 
     let mapLayer: SigmetMapLayer | null = null;
+    let detailElement: HTMLElement | null = null;
     let selectedReport: SigmetReport | null = null;
     let selectedForCopy: string | null = null;
     let copyStatus: 'idle' | 'copied' | 'failed' = 'idle';
@@ -341,6 +354,22 @@
         mapLayer?.focus(id);
     }
 
+    function handleMapSingleClick(event: { lat: number; lon: number }): void {
+        const latitude = Number(event.lat);
+        const longitude = Number(event.lon);
+        if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) {
+            return;
+        }
+
+        const id = mapLayer?.handleMapClick(latitude, longitude) ?? null;
+        controller.setSelectedId(id);
+        if (id !== null) {
+            void tick().then(() => {
+                detailElement?.scrollIntoView({ block: 'start', inline: 'nearest' });
+            });
+        }
+    }
+
     function enableAllHazards(): void {
         for (const hazard of HAZARD_DEFINITIONS) {
             controller.setHazardEnabled(hazard.key, true);
@@ -368,11 +397,13 @@
     }
 
     onMount(() => {
-        mapLayer = new SigmetMapLayer(id => controller.setSelectedId(id));
+        mapLayer = new SigmetMapLayer();
+        singleclick.on(config.name, handleMapSingleClick);
         controller.start();
     });
 
     onDestroy(() => {
+        singleclick.off(config.name, handleMapSingleClick);
         controller.stop();
         mapLayer?.destroy();
         mapLayer = null;
@@ -482,6 +513,13 @@
     .summary {
         color: inherit;
         font-weight: 700;
+    }
+
+    .interaction-hint {
+        margin: 0;
+        color: #cbd8e6;
+        font-size: 11px;
+        line-height: 1.5;
     }
 
     .notice {
