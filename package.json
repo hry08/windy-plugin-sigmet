@@ -7,6 +7,8 @@
     "scripts": {
         "build": "node scripts/build.mjs",
         "start": "rollup -w -c",
+        "test": "vitest run",
+        "test:watch": "vitest",
         "example01": "CONFIG=example01 rollup -w -c",
         "example02": "CONFIG=example02 rollup -w -c",
         "example03": "CONFIG=example03 rollup -w -c",
@@ -16,8 +18,7 @@
         "example07": "CONFIG=example07 rollup -w -c",
         "example08": "CONFIG=example08 rollup -w -c",
         "example09": "CONFIG=example09 rollup -w -c",
-        "build:all-examples": "for number in 01 02 03 04 05 06 07 08 09; do CONFIG=example$number SERVE=false rollup -c; done",
-        "test": "echo \"Error: no test specified\" && exit 1"
+        "build:all-examples": "for number in 01 02 03 04 05 06 07 08 09; do CONFIG=example$number SERVE=false rollup -c; done"
     },
     "keywords": [
         "windy",
@@ -31,5 +32,8 @@
     "license": "ISC",
     "dependencies": {
         "@windycom/plugin-devtools": "^3.0.3"
+    },
+    "devDependencies": {
+        "vitest": "^3.2.4"
     }
 }
