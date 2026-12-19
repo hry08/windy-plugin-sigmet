@@ -372,26 +372,49 @@ export class SigmetController {
         milliseconds: number,
     ): Promise<SigmetLoadResult> {
         const timeoutError = new SigmetError('timeout', 'The NOAA SIGMET service timed out.');
-        let timedOut = false;
-        let timeoutHandle: number | null = null;
+        return new Promise((resolve, reject) => {
+            let settled = false;
+            let timeoutHandle: number | null = null;
 
-        const timeout = new Promise<never>((_resolve, reject) => {
+            const onAbort = () => {
+                finish(() => reject(new DOMException('The request was aborted.', 'AbortError')));
+            };
+
+            const cleanup = () => {
+                controller.signal.removeEventListener('abort', onAbort);
+                if (timeoutHandle !== null) {
+                    this.runtime.clearTimeout(timeoutHandle);
+                    timeoutHandle = null;
+                }
+            };
+
+            const finish = (settle: () => void) => {
+                if (settled) {
+                    return;
+                }
+                settled = true;
+                cleanup();
+                settle();
+            };
+
+            controller.signal.addEventListener('abort', onAbort, { once: true });
             timeoutHandle = this.runtime.setTimeout(() => {
-                timedOut = true;
+                finish(() => reject(timeoutError));
                 controller.abort();
-                reject(timeoutError);
             }, milliseconds);
-        });
 
-        return Promise.race([this.load(controller.signal), timeout]).catch(error => {
-            if (timedOut) {
-                throw timeoutError;
+            let request: Promise<SigmetLoadResult>;
+            try {
+                request = this.load(controller.signal);
+            } catch (error) {
+                finish(() => reject(error));
+                return;
             }
-            throw error;
-        }).finally(() => {
-            if (timeoutHandle !== null) {
-                this.runtime.clearTimeout(timeoutHandle);
-            }
+
+            request.then(
+                result => finish(() => resolve(result)),
+                error => finish(() => reject(error)),
+            );
         });
     }
 }

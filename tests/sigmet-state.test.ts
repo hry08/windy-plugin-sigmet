@@ -60,6 +60,10 @@ class FakeRuntime implements SigmetRuntime {
         this.current += milliseconds;
     }
 
+    get pendingTimeouts() {
+        return this.timeouts.size;
+    }
+
     fireTimeout() {
         for (const [handle, timeout] of [...this.timeouts]) {
             if (timeout.at <= this.current) {
@@ -359,6 +363,30 @@ describe('SigmetController refresh semantics', () => {
             status: 'unavailable',
             isUpdating: false,
             error: 'The NOAA SIGMET service timed out.',
+        });
+        expect(runtime.pendingTimeouts).toBe(0);
+    });
+
+    it('cancels the request timeout immediately when stopped, even if the loader ignores abort', async () => {
+        const runtime = new FakeRuntime();
+        const signals: AbortSignal[] = [];
+        const controller = new SigmetController({
+            runtime,
+            load: signal => {
+                signals.push(signal);
+                return new Promise<SigmetLoadResult>(() => undefined);
+            },
+        });
+        controller.start();
+        expect(runtime.pendingTimeouts).toBe(1);
+
+        controller.stop();
+        expect(signals[0].aborted).toBe(true);
+        expect(runtime.pendingTimeouts).toBe(0);
+        expect(readState(controller)).toMatchObject({
+            status: 'idle',
+            activeReports: [],
+            isUpdating: false,
         });
     });
 
