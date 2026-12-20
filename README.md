@@ -1,10 +1,9 @@
 # SIGMETs for Windy
 
-A Windy plugin that shows active SIGMET areas on the Windy map. It reads the public NOAA/NWS Aviation Weather Center SIGMET map layers directly in the browser, draws their polygons, and lets users inspect the original aviation weather report.
+A [Windy](https://www.windy.com) plugin that shows active SIGMET areas on the Windy map. It reads the public NOAA/NWS Aviation Weather Center SIGMET map layers directly in the browser, draws their polygons, and lets users inspect the original aviation weather report.
 
-- Plugin name: `windy-plugin-sigmet`
-- Display name: `SIGMETs`
-- Version: `0.1.0`
+![screenshot](src/screenshot.jpg)
+
 
 ## What it does
 
@@ -17,6 +16,17 @@ A Windy plugin that shows active SIGMET areas on the Windy map. It reads the pub
 - Rechecks expiry while it is open and refreshes data in the background without moving the map.
 
 Colors help distinguish overlapping hazard areas, but they are never the only information: filters, rows, and details all contain text labels.
+
+## Install plugin
+
+`SIGMETs` runs inside Windy and is installed through Windy's plugin page. It is not a standalone app or browser extension.
+
+1. Open [Windy's plugin page](https://www.windy.com/plugins) in a desktop or mobile web browser.
+2. Find **SIGMETs** in the plugin list and choose its install action. 
+3. Open Windy's main menu, select **Plugins**, and choose **SIGMETs**. 
+4. New versions are installed through Windy when available. Closing the panel removes the overlay and stops background updates until you reopen the plugin.
+
+Only install a direct URL received from the publisher or another trusted source. SIGMETs itself requires no API key or separate account.
 
 ## Data source
 
@@ -75,8 +85,6 @@ npm run test:watch
 
 Windy's plugin validator requires the title to be longer than seven characters. The source configuration therefore uses `SIGMETs ` with one trailing space. The plugin trims it at the point of display, so the plugin and panel heading read `SIGMETs`.
 
-The configuration is currently private. Publication is a separate maintainer action; review the current Windy publishing guide before changing visibility or running the existing manual publish workflow.
-
 ## Code layout
 
 | Path | Responsibility |
@@ -99,11 +107,9 @@ Report identity is derived from the source layer and the complete source message
 
 The offline suite covers timestamp parsing, both source field sets, hazard aliases, geometry rejection, duplicate removal, paging, partial-response rejection, rate-limit hints, stable identity, validity boundaries, selection and filtering, refresh failures, the ten-minute stale limit, retry delays, timeout cancellation, late responses, map presentation and bounds, point-in-polygon matching, polygon holes, antimeridian handling, and cycling through overlapping reports.
 
-It does not contact NOAA or Windy. Browser integration, visual acceptance, and publishing are intentionally left to the maintainer.
-
 ## Limitations and safe use
 
-- **Informational only.** SIGMETs are time-critical aviation safety information. This plugin is not an authoritative flight briefing and must not be used for flight planning, navigation, dispatch, or operational decisions. Consult official aviation weather services and briefings.
+- **Use with caution for aviation planning.** SIGMETs are time-critical aviation safety information. This plugin is not an authoritative flight briefing and can be delayed, incomplete, or unavailable; verify reports with official aviation weather services before making flight-planning, navigation, dispatch, or operational decisions.
 - The plugin depends on a third-party public map service. Availability, update latency, coverage, and field shape are controlled by NOAA and can change without notice.
 - The source can return empty, stale, inconsistent, or temporarily unavailable data. The plugin reports these conditions but cannot repair them.
 - Only the International and CONUS SIGMET layers are shown. AIRMETs and other advisories are outside scope and are not merged into this layer.
@@ -111,6 +117,12 @@ It does not contact NOAA or Windy. Browser integration, visual acceptance, and p
 - Validity is evaluated against the device clock. A significantly incorrect client clock will shift what is considered active.
 - Clipboard access is optional and controlled by the browser. The complete report remains selectable if copying is unavailable.
 
+**Disclaimer:** This plugin is provided "as is" without warranties of accuracy, completeness, or availability; users are responsible for verifying official aviation weather information.
+
 ## License and attribution
 
-Repository code follows the template's ISC license. NOAA/NWS source data and services retain their own terms and attribution requirements. SIGMET reports are shown as received from NOAA/NWS Aviation Weather Center; the hazard grouping, colors, and interface are this plugin's presentation, not NOAA forecasts.
+[ISC license](LICENSE). NOAA/NWS source data and services retain their own terms and attribution requirements. SIGMET reports are shown as received from NOAA/NWS Aviation Weather Center; the hazard grouping, colors, and interface are this plugin's presentation, not NOAA forecasts.
+
+# CHANGELOG
+
+See [CHANGELOG](CHANGELOG.md).

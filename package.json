@@ -8,18 +8,9 @@
         "build": "node scripts/build.mjs",
         "start": "rollup -w -c",
         "check": "svelte-check --tsconfig ./tsconfig.json --threshold error",
+        "lint": "eslint . --ignore-path .gitignore",
         "test": "vitest run",
-        "test:watch": "vitest",
-        "example01": "CONFIG=example01 rollup -w -c",
-        "example02": "CONFIG=example02 rollup -w -c",
-        "example03": "CONFIG=example03 rollup -w -c",
-        "example04": "CONFIG=example04 rollup -w -c",
-        "example05": "CONFIG=example05 rollup -w -c",
-        "example06": "CONFIG=example06 rollup -w -c",
-        "example07": "CONFIG=example07 rollup -w -c",
-        "example08": "CONFIG=example08 rollup -w -c",
-        "example09": "CONFIG=example09 rollup -w -c",
-        "build:all-examples": "for number in 01 02 03 04 05 06 07 08 09; do CONFIG=example$number SERVE=false rollup -c; done"
+        "test:watch": "vitest"
     },
     "keywords": [
         "windy",
@@ -29,7 +20,8 @@
         "aviation",
         "weather"
     ],
-    "author": "SIGMETs contributors",
+    "author": "hry08",
+    "repository": "https://github.com/hry08/windy-plugin-sigmet",
     "license": "ISC",
     "dependencies": {
         "@windycom/plugin-devtools": "^3.0.3"
