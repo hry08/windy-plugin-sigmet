@@ -2,7 +2,6 @@ import { describe, expect, it, vi } from 'vitest';
 
 import { SigmetError } from '../src/lib/sigmet/errors';
 import { normalizeFeatureCollection } from '../src/lib/sigmet/normalize';
-import type { SigmetLoadResult } from '../src/lib/sigmet/source';
 import {
     POLL_INTERVAL_MS,
     REQUEST_TIMEOUT_MS,
@@ -11,19 +10,21 @@ import {
     type SigmetRuntime,
     type SigmetState,
 } from '../src/lib/sigmet/state';
-import type { SigmetReport } from '../src/lib/sigmet/types';
 import { conusFeature, internationalFeature } from './fixtures/noaa';
+import type { SigmetLoadResult } from '../src/lib/sigmet/source';
+import type { SigmetReport } from '../src/lib/sigmet/types';
 
 const START = 1_800_000_000_000;
 
 class FakeRuntime implements SigmetRuntime {
-    current = START;
-    visible = true;
-    online = true;
     private nextHandle = 1;
     private readonly timeouts = new Map<number, { at: number; callback: () => void }>();
     private readonly visibilityListeners = new Set<() => void>();
     private readonly onlineListeners = new Set<() => void>();
+
+    current = START;
+    visible = true;
+    online = true;
 
     now = () => this.current;
     isVisible = () => this.visible;

@@ -123,7 +123,7 @@ export function geometryContainsPoint(
 }
 
 export function reportsAtPoint(
-    reports: readonly SigmetReport[],
+    reports: ReadonlyArray<SigmetReport>,
     latitude: number,
     longitude: number,
 ): SigmetReport[] {
@@ -133,7 +133,7 @@ export function reportsAtPoint(
 }
 
 export function pickReportForClick(
-    reports: readonly SigmetReport[],
+    reports: ReadonlyArray<SigmetReport>,
     latitude: number,
     longitude: number,
     selectedId: string | null,

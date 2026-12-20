@@ -10,7 +10,7 @@ export const MAX_PAGES = 20;
 interface LayerDefinition {
     id: number;
     name: string;
-    fields: readonly string[];
+    fields: ReadonlyArray<string>;
 }
 
 export const SOURCE_LAYERS: Readonly<Record<SourceLayerId, LayerDefinition>> = {

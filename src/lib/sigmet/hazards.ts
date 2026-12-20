@@ -5,7 +5,7 @@ export interface HazardDefinition {
     label: string;
 }
 
-export const HAZARD_DEFINITIONS: readonly HazardDefinition[] = [
+export const HAZARD_DEFINITIONS: ReadonlyArray<HazardDefinition> = [
     { key: 'thunderstorm', label: 'Thunderstorm' },
     { key: 'turbulence', label: 'Turbulence' },
     { key: 'icing', label: 'Icing' },

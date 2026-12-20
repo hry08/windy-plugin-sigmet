@@ -64,7 +64,7 @@ export function formatRemaining(validTo: number, now: number): string {
 }
 
 export function countByHazard(
-    reports: readonly SigmetReport[],
+    reports: ReadonlyArray<SigmetReport>,
 ): Readonly<Record<HazardKey, number>> {
     const counts = Object.fromEntries(
         HAZARD_DEFINITIONS.map(definition => [definition.key, 0]),

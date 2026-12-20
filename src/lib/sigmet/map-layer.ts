@@ -12,10 +12,10 @@ export class SigmetMapLayer {
     private layer: L.GeoJSON | null = null;
     private renderedKey = '';
     private reportsById = new Map<string, SigmetReport>();
-    private reports: readonly SigmetReport[] = [];
+    private reports: ReadonlyArray<SigmetReport> = [];
     private selectedId: string | null = null;
 
-    update(reports: readonly SigmetReport[], selectedId: string | null): void {
+    update(reports: ReadonlyArray<SigmetReport>, selectedId: string | null): void {
         this.reports = reports;
         this.selectedId = selectedId;
         const nextKey = JSON.stringify([selectedId, ...reports.map(report => report.id)]);

@@ -6,8 +6,8 @@ import {
     reportsAtPoint,
 } from '../src/lib/sigmet/hit-test';
 import { normalizeFeatureCollection } from '../src/lib/sigmet/normalize';
-import type { SigmetGeometry, SigmetReport } from '../src/lib/sigmet/types';
 import { internationalFeature } from './fixtures/noaa';
+import type { SigmetGeometry, SigmetReport } from '../src/lib/sigmet/types';
 
 const square: SigmetGeometry = {
     type: 'Polygon',

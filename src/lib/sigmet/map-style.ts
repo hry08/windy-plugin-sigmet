@@ -61,7 +61,7 @@ export interface SigmetFeatureCollection {
 }
 
 export function buildFeatureCollection(
-    reports: readonly SigmetReport[],
+    reports: ReadonlyArray<SigmetReport>,
 ): SigmetFeatureCollection {
     return {
         type: 'FeatureCollection',

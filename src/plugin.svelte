@@ -326,8 +326,8 @@
     import { SigmetMapLayer } from './lib/sigmet/map-layer';
     import { HAZARD_PALETTES } from './lib/sigmet/map-style';
     import { SigmetController } from './lib/sigmet/state';
-    import type { SigmetReport } from './lib/sigmet/types';
     import config from './pluginConfig';
+    import type { SigmetReport } from './lib/sigmet/types';
 
     const pluginTitle = config.title.trim();
     const controller = new SigmetController();

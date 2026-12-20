@@ -7,8 +7,8 @@ import {
     styleForReport,
 } from '../src/lib/sigmet/map-style';
 import { normalizeFeatureCollection } from '../src/lib/sigmet/normalize';
-import type { SigmetReport } from '../src/lib/sigmet/types';
 import { conusFeature, internationalFeature } from './fixtures/noaa';
+import type { SigmetReport } from '../src/lib/sigmet/types';
 
 function reports(): SigmetReport[] {
     return [

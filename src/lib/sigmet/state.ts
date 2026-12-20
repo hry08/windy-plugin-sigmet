@@ -14,10 +14,10 @@ export type SigmetStatus = 'idle' | 'loading' | 'ready' | 'stale' | 'unavailable
 
 export interface SigmetState {
     status: SigmetStatus;
-    activeReports: readonly SigmetReport[];
-    visibleReports: readonly SigmetReport[];
+    activeReports: ReadonlyArray<SigmetReport>;
+    visibleReports: ReadonlyArray<SigmetReport>;
     selectedId: string | null;
-    enabledHazards: readonly HazardKey[];
+    enabledHazards: ReadonlyArray<HazardKey>;
     now: number;
     snapshotAt: number | null;
     rejectedCount: number;
@@ -372,33 +372,34 @@ export class SigmetController {
         milliseconds: number,
     ): Promise<SigmetLoadResult> {
         const timeoutError = new SigmetError('timeout', 'The NOAA SIGMET service timed out.');
+        const runtime = this.runtime;
         return new Promise((resolve, reject) => {
             let settled = false;
             let timeoutHandle: number | null = null;
 
-            const onAbort = () => {
+            function onAbort() {
                 finish(() => reject(new DOMException('The request was aborted.', 'AbortError')));
-            };
+            }
 
-            const cleanup = () => {
+            function cleanup() {
                 controller.signal.removeEventListener('abort', onAbort);
                 if (timeoutHandle !== null) {
-                    this.runtime.clearTimeout(timeoutHandle);
+                    runtime.clearTimeout(timeoutHandle);
                     timeoutHandle = null;
                 }
-            };
+            }
 
-            const finish = (settle: () => void) => {
+            function finish(settle: () => void) {
                 if (settled) {
                     return;
                 }
                 settled = true;
                 cleanup();
                 settle();
-            };
+            }
 
             controller.signal.addEventListener('abort', onAbort, { once: true });
-            timeoutHandle = this.runtime.setTimeout(() => {
+            timeoutHandle = runtime.setTimeout(() => {
                 finish(() => reject(timeoutError));
                 controller.abort();
             }, milliseconds);
