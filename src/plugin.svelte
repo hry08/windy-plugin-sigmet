@@ -295,8 +295,8 @@
     <footer class="sigmet-footer">
         <p>
             <strong>Informational only.</strong>
-            Not for flight planning, navigation, or operational decisions. Always consult official
-            aviation weather briefings.
+            Always verify reports with official aviation weather services before making 
+            flight-planning, navigation, dispatch, or operational decisions.
         </p>
         <p>
             Source:
@@ -304,6 +304,15 @@
                 NOAA/NWS Aviation Weather Center
             </a>
             · International and CONUS SIGMET map layers
+        </p>
+        <p>
+            <a
+                href="https://github.com/hry08/windy-plugin-sigmet"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Github repo
+            </a>
         </p>
     </footer>
 </section>
