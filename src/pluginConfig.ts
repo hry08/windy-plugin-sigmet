@@ -2,7 +2,7 @@ import type { ExternalPluginConfig } from '@windy/interfaces';
 
 const config: ExternalPluginConfig = {
     name: 'windy-plugin-sigmet',
-    version: '0.1.0',
+    version: '0.1.1',
     icon: '⚠️',
     // Windy requires more than seven characters; the trailing space keeps the displayed name "SIGMETs".
     title: 'SIGMETs ',
